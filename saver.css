@@ -1,0 +1,69 @@
+/* STYLE: change the look here. Colors are variables. */
+:root {
+  --bg: #f2f6f3; --ink: #14302b; --card: #fff;
+  --line: #d3ddd8; --good: #1f7a5c; --bad: #b4412f;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.4; }
+main { max-width: 480px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.6rem; margin: 8px 0 12px; }
+h2 { font-size: 1.1rem; margin: 18px 0 10px; }
+
+.year { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.year button { width: 44px; padding: 8px; background: var(--card); color: var(--ink); border: 1px solid var(--line); font-size: 1.3rem; }
+
+/* Summary: "Free to spend" is big and spans both columns */
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.summary div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.summary .main { grid-column: 1 / -1; background: var(--ink); color: #fff; }
+.summary .main strong { font-size: 2rem; }
+.summary span { display: block; font-size: 0.85rem; }
+.summary strong { font-size: 1.15rem; }
+
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+input, select { width: 100%; padding: 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; background: #fff; color: var(--ink); }
+button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: var(--good); color: #fff; font-size: 1rem; font-weight: 600; }
+
+/* Type picker: radio buttons hidden, their label text styled as 3 tabs */
+.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.types input { display: none; }
+.types span { display: block; text-align: center; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.types input:checked + span { background: var(--good); color: #fff; border-color: var(--good); }
+.check { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.check input { width: 20px; height: 20px; margin: 0; }
+
+/* Breakdown bars */
+.bar { margin-bottom: 8px; }
+.bar .row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.bar .track { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--good); }
+
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+li .info { flex: 1; }
+li .info small { display: block; opacity: 0.7; }
+li.paid .info { text-decoration: line-through; opacity: 0.55; }
+li input[type="checkbox"] { width: 22px; height: 22px; margin: 0; }
+.amt { font-weight: 600; }
+.amt.in { color: var(--good); }
+li .remove { width: auto; padding: 6px 10px; background: transparent; color: var(--bad); border: 1px solid var(--bad); }
+.negative { color: #ff9b8a; }
+#empty { opacity: 0.7; }
+
+/* Month picker: 12 buttons in a grid of 4 columns */
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+.months button { padding: 10px 0; background: var(--card); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
+.months button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+/* A small dot after the name means this month has entries */
+.months button.has::after { content: " \2022"; color: var(--good); }
+.months button.active.has::after { color: #fff; }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 8px; font-weight: 500; }
+.monthTitle { margin: 16px 0 10px; }
+
+/* Backup box */
+.backup { margin-top: 18px; }
+.backup summary { font-weight: 600; cursor: pointer; }
+textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; font-size: 0.9rem; font-family: monospace; }
+.backup button { margin-bottom: 8px; }
+#backupMsg { margin: 4px 0 0; min-height: 1.2em; }

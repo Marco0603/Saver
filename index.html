@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saver</title>
+  <!-- These lines make Saver installable as an app -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#14302b">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="saver.css">
+</head>
+<body>
+  <main>
+    <h1>Saver</h1>
+
+    <!-- YEAR SWITCHER: arrows move one year back or forward -->
+    <nav class="year">
+      <button id="prevYear" aria-label="Previous year">&lsaquo;</button>
+      <strong id="yearLabel"></strong>
+      <button id="nextYear" aria-label="Next year">&rsaquo;</button>
+    </nav>
+
+    <!-- MONTH PICKER: all 12 months of that year. The brain builds the buttons. -->
+    <div id="months" class="months"></div>
+    <button id="todayBtn" type="button" class="ghost">Go to this month</button>
+
+    <!-- Title of the month you are looking at -->
+    <h2 id="monthLabel" class="monthTitle"></h2>
+
+    <!-- SUMMARY: the one number that matters is "Free to spend" -->
+    <section class="summary">
+      <div class="main"><span>Free to spend</span><strong id="sumFree"></strong></div>
+      <div><span>Income</span><strong id="sumIncome"></strong></div>
+      <div><span>Spent</span><strong id="sumSpent"></strong></div>
+    </section>
+
+    <!-- QUICK ADD: one form for everything. Pick a type, type an amount, done. -->
+    <form id="form" class="box">
+      <div class="types" id="types">
+        <label><input type="radio" name="type" value="spend" checked><span>Spend</span></label>
+        <label><input type="radio" name="type" value="bill"><span>Bill</span></label>
+        <label><input type="radio" name="type" value="income"><span>Income</span></label>
+      </div>
+      <input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount" required>
+      <input id="name" type="text" placeholder="What is it? (e.g. Lunch, Rent, Salary)" required>
+      <select id="category"></select>
+      <input id="date" type="date" required>
+      <label id="repeatRow" class="check" hidden><input type="checkbox" id="repeat"> Repeats every month</label>
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- WHERE IT WENT: bars per category, drawn by the brain -->
+    <section>
+      <h2>Where it went</h2>
+      <div id="breakdown"></div>
+    </section>
+
+    <!-- LIST of everything in this month -->
+    <section>
+      <h2>This month</h2>
+      <ul id="list"></ul>
+      <p id="empty">Nothing yet. Add your first entry above.</p>
+    </section>
+
+    <!-- BACKUP: your data lives only on this phone, so keep a copy -->
+    <details class="box backup">
+      <summary>Backup and restore</summary>
+      <p>Tap <b>Show backup</b>, then copy the text and keep it somewhere safe (like Notes). To restore, paste it in the box and tap <b>Restore</b>. Restoring replaces everything on this device.</p>
+      <textarea id="backupBox" rows="5" placeholder="Backup text appears here"></textarea>
+      <button id="showBackup" type="button">Show backup</button>
+      <button id="restoreBackup" type="button" class="ghost">Restore from text</button>
+      <p id="backupMsg" role="status"></p>
+    </details>
+  </main>
+  <script src="saver.js"></script>
+</body>
+</html>
