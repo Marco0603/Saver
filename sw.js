@@ -1,7 +1,7 @@
 // SERVICE WORKER: a helper script the browser runs in the background.
 // Its job here: keep a copy of the app files so Saver opens even with no internet.
 
-const CACHE = "saver-v1";   // change this name if you ever want to force a fresh start
+const CACHE = "saver-v3";   // change this name if you ever want to force a fresh start
 const FILES = ["./", "index.html", "saver.css", "saver.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 // INSTALL: the first time, save all the files into the cache
